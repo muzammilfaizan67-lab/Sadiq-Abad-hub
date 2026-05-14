@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadiqabad Digital Frontier</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root { --neon: #00f3ff; --bg: #050505; --card: rgba(255, 255, 255, 0.03); }
+        body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg); color: white; overflow-x: hidden; }
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 20px; }
+        .hero h1 { font-size: 5rem; letter-spacing: 15px; color: var(--neon); margin: 0; font-weight: 900; }
+        .serious-dialogue { max-width: 700px; font-size: 1.2rem; color: #888; margin-top: 30px; font-style: italic; border-left: 3px solid var(--neon); padding-left: 20px; text-align: left; }
+        .container { max-width: 1200px; margin: -100px auto 100px; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--card); border: 1px solid rgba(255,255,255,0.1); border-radius: 25px; padding: 40px; cursor: pointer; backdrop-filter: blur(15px); transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card:hover { border-color: var(--neon); transform: translateY(-10px); background: rgba(0, 243, 255, 0.05); box-shadow: 0 20px 40px rgba(0, 243, 255, 0.1); }
+        .card h2 { color: var(--neon); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin: 0; }
+        .card .val { font-size: 2rem; font-weight: bold; margin: 15px 0; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; padding-top: 50px; }
+        .modal-content { max-width: 700px; margin: auto; background: #111; padding: 40px; border-radius: 30px; border: 1px solid var(--neon); }
+        .close { color: var(--neon); float: right; font-size: 2.5rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <section class="hero" data-aos="fade">
+        <h1 data-aos="zoom-in">SADIQABAD</h1>
+        <div class="serious-dialogue" data-aos="fade-up" data-aos-delay="500">
+            "Welcome to Sadiqabad's Digital Frontier. Beyond the maps and the roads lies a city in motion—redefining tradition through the lens of tomorrow."
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="grid">
+            <div class="card" onclick="showDetails('weather')" data-aos="fade-up">
+                <h2>Atmosphere</h2>
+                <div class="val">Live Weather</div>
+                <p>Climate analytics and current conditions for Sadiqabad.</p>
+            </div>
+            <div class="card" onclick="showDetails('news')" data-aos="fade-up" data-aos-delay="200">
+                <h2>Infrastructure</h2>
+                <div class="val">Roads Clear</div>
+                <p>KLP Road and Sadiqabad construction bulletins.</p>
+            </div>
+            <div class="card" onclick="showDetails('places')" data-aos="fade-up" data-aos-delay="400">
+                <h2>Intelligence</h2>
+                <div class="val">City Map</div>
+                <p>Locations for swimming pools, parks, and landmarks.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h1 id="modalTitle" style="color: var(--neon);">Title</h1>
+            <div id="modalBody" style="margin-top:20px; font-size: 1.1rem; line-height: 1.8;"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+
+        // --- YAHAN APNI KEY PASTE KAREIN ---
+        const GEMINI_KEY = "client = genai.Client(api_key="YOUR_API_KEY")
+
+    response = client.models.generate_content(
+        model="gemini-3-flash-preview", contents="Explain how AI works in a few words"
+    )
+    print(response.text)
+
+### JavaScript
+
+    import { GoogleGenAI } from "@google/genai";
+
+    const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY" });
+
+    async function main() {
+      const response = await ai.models.generateContent({
+        model: "gemini-3-flash-preview",
+        contents: "Explain how AI works in a few words",
+      });
+      console.log(response.text);
+    }
+
+    main();
+
+### Go
+
+    package main
+
+    import (
+        "context"
+        "fmt"
+        "log"
+        "google.golang.org/genai"
+    )
+
+    func main() {
+        ctx := context.Background()
+        client, err := genai.NewClient(ctx, &genai.ClientConfig{
+            APIKey:  "YOUR_API_KEY",
+            Backend: genai.BackendGeminiAPI,
+        })
+        if err != nil {
+            log.Fatal(err)
+        }
+
+        result, err := client.Models.GenerateContent(
+            ctx,
+            "gemini-3-flash-preview",
+            genai.Text("Explain how AI works in a few words"),
+            nil,
+        )
+        if err != nil {
+            log.Fatal(err)
+        }
+        fmt.Println(result.Text())
+    }
+
+### Java
+
+    package com.example;
+
+    import com.google.genai.Client;
+    import com.google.genai.types.GenerateContentResponse;
+
+    public class GenerateTextFromTextInput {
+      public static void main(String[] args) {
+        Client client = Client.builder().apiKey("YOUR_API_KEY").build();
+
+        GenerateContentResponse response =
+            client.models.generateContent(
+                "gemini-3-flash-preview",
+                "Explain how AI works in a few words",
+                null);
+
+        System.out.println(response.text());
+      }
+    }
+
+### REST
+
+    curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent" \
+      -H 'Content-Type: application/json' \
+      -H "x-goog-api-key: YOUR_API_KEY" \
+      -X POST \
+      -d '{
+        "contents": [
+          {
+            "parts": [
+              {
+                "text": "Explain how AI works in a few words"
+              }
+            ]
+          }
+        ]
+      "}; // Image se copy karke yahan dalo
+
+        const content = {
+            weather: "Sadiqabad Weather: System synced. Current temp is 34°C with clear skies. Winds moving SE at 10km/h.",
+            news: "Infrastructure Report: KLP Road maintenance active near Bypass. Expect minor delays. Sadiqabad Railway station on schedule.",
+            places: "Mapped Assets: Royal Garden Pool (Active), Bagh-e-Sadiq (Open), City Club (Restricted Access)."
+        };
+
+        function showDetails(type) {
+            document.getElementById('modalTitle').innerText = type.toUpperCase();
+            document.getElementById('modalBody').innerText = content[type];
+            document.getElementById('infoModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
